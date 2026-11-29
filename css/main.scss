@@ -109,3 +109,12 @@ firstp {
   margin-bottom: 0.5em;
 }
 
+
+/* Phones and tablets: keep wide content within the screen */
+@media (max-width: 991px) {
+  img { max-width: 100%; height: auto; }
+  iframe { max-width: 100%; }
+  a { overflow-wrap: anywhere; }
+  code { white-space: normal; overflow-wrap: anywhere; }
+  pre code { white-space: pre-wrap; }
+}
