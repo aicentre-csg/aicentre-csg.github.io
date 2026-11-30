@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="An audio waveform, a play button and musical notes">
+  <rect width="400" height="240" fill="#1E1E1E"/>
+  <path d="M30 150v14M46 138v38M62 122v70M78 142v30M94 108v98M110 130v54M126 146v22M142 116v82M158 134v46M174 150v14M190 124v66M206 140v34" stroke="#F2F2F2" stroke-width="8" stroke-linecap="round"/>
+  <path d="M222 130v54M238 112v90M254 144v26M270 128v58M286 148v18M302 120v74M318 138v38M334 150v14M350 142v30M366 152v10" stroke="#D61726" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="112" cy="62" r="30" fill="none" stroke="#F2F2F2" stroke-width="4"/>
+  <path d="m103 47 24 15-24 15z" fill="#D61726"/>
+  <g stroke="#F2F2F2" stroke-width="4" fill="none">
+    <path d="M250 74V32l50-10v42"/>
+  </g>
+  <g fill="#F2F2F2">
+    <ellipse cx="240" cy="76" rx="12" ry="9"/>
+    <ellipse cx="290" cy="66" rx="12" ry="9"/>
+  </g>
+</svg>

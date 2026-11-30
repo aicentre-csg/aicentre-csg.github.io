@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="A graph of connected entities">
+  <rect width="400" height="240" fill="#F2F2F2"/>
+  <path d="M200 120 100 62M200 120 312 58M200 120 88 176M200 120 300 182M200 120 204 38M100 62l104-24M312 58l40 66-52 58M88 176l112 30 100-24M100 62 48 120l40 56" fill="none" stroke="#1E1E1E" stroke-width="3"/>
+  <g fill="#fff" stroke="#1E1E1E" stroke-width="4">
+    <circle cx="100" cy="62" r="17"/>
+    <circle cx="312" cy="58" r="20"/>
+    <circle cx="88" cy="176" r="20"/>
+    <circle cx="300" cy="182" r="16"/>
+    <circle cx="204" cy="38" r="13"/>
+    <circle cx="48" cy="120" r="11"/>
+    <circle cx="352" cy="124" r="12"/>
+    <circle cx="200" cy="206" r="12"/>
+  </g>
+  <circle cx="200" cy="120" r="30" fill="#D61726"/>
+</svg>
