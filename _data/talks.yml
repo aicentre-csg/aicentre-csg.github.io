@@ -9,6 +9,7 @@
 #   video_link:  (optional) URL to recording
 #   host:        (optional) Host faculty member
 #   location:    (optional) Room / venue (e.g. "A107, College Building")
+#   send_messages: (optional) set to false to leave this entry out of the mailing-list e-mail and social posts (default true; edits to an existing entry are e-mailed too)
 
 - date: "2025-11-12T13:00:00+00:00"
   title: "AI Services for Curating Biomedical Knowledge Graphs"

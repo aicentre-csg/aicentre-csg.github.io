@@ -209,3 +209,23 @@ A separate Vercel site preview project can still exist for rendered Jekyll previ
 This is now optional for the admin workflow. The dashboard/review preview no longer depends on that external preview URL.
 
 See [WORKLOG.md](WORKLOG.md) for the earlier development history.
+
+## Mailing List E-mails
+
+When new events, talks, news, grants or publications are merged to `main`, `.github/workflows/email-notify.yml` sends **one e-mail per merge** to the JiscMail list [AICENTRECSG](https://www.jiscmail.ac.uk/cgi-bin/wa-jisc.exe?A0=AICENTRECSG). Subscribers choose their own delivery (individual messages, digest, no mail) in JiscMail.
+
+**What is e-mailed:** newly added entries, *and* edits to existing entries (for example a talk that is rescheduled), shown as `old -> new`. Every entry has an optional field `send_messages` (default `true`). Set `send_messages: false` to keep an entry out of the e-mail, e.g. for a typo fix; in the admin app this is the "announce" checkbox under the form. Entries are matched by `title` (`headline` for news), so changing a title counts as a new entry. The flag applies to social posts as well; social posts only announce *new* entries, not edits.
+
+What counts as new is decided by `.github/scripts/new_entries.py`, shared with the social media poster: an entry is new only if its title (headline for news) was not in the file before the push. Editing an existing entry never re-announces it. Also skipped: events/talks dated in the past, grants that are not active, papers older than a year, and any file that gains more than 10 entries at once (treated as a bulk import).
+
+Setup, in GitHub → Settings → Secrets and variables → Actions:
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Secrets | Mail account that sends the e-mails (port 587 STARTTLS or 465) |
+| `EMAIL_FROM` | Variable | Sender address; it must be an editor of the list (or the e-mail is held for moderation) |
+| `EMAIL_TO` | Variable | `AICENTRECSG@JISCMAIL.AC.UK` |
+| `EMAIL_TEST_TO` | Variable | Optional. While set, all mail goes here instead of the list |
+| `EMAIL_DRY_RUN` | Variable | Only the exact value `false` sends. Anything else just logs the e-mail |
+
+Go live: first set `EMAIL_TEST_TO` to your own address and `EMAIL_DRY_RUN` to `false`, merge a small data change, check the e-mail, then delete `EMAIL_TEST_TO`. Re-running a finished workflow run sends the e-mail again, so avoid it.

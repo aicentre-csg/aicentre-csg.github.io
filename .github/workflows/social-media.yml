@@ -18,10 +18,10 @@ jobs:
   post-social:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (with history for diff)
+      - name: Checkout repository (full history to compare with the previous state)
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,6 +33,8 @@ jobs:
 
       - name: Post new content to social media
         env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
           # Mastodon
           MASTODON_INSTANCE_URL: ${{ secrets.MASTODON_INSTANCE_URL }}
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
