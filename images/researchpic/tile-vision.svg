@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="A scan slice with a detected region outlined">
+  <rect width="400" height="240" fill="#1E1E1E"/>
+  <ellipse cx="200" cy="120" rx="92" ry="100" fill="#2F2F2F" stroke="#BDBDBD" stroke-width="6"/>
+  <path d="M192 48C150 52 128 86 134 122c-8 36 18 72 58 70z" fill="#5A5A5A"/>
+  <path d="M208 48c42 4 64 38 58 74 8 36-18 72-58 70z" fill="#5A5A5A"/>
+  <path d="M170 78q-22 18-4 38t-4 44M232 76q22 20 2 40t6 46" fill="none" stroke="#858585" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="236" cy="104" r="15" fill="#F2F2F2"/>
+  <g fill="none" stroke="#D61726" stroke-width="4">
+    <path d="M210 90V78h12M250 78h12v12M262 118v12h-12M222 130h-12v-12"/>
+    <path d="M30 56V30h26M344 30h26v26M370 184v26h-26M56 210H30v-26"/>
+  </g>
+</svg>
