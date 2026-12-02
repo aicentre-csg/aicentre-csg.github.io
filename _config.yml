@@ -34,3 +34,9 @@ kramdown:
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
   parse_block_html: true # default for kramdown is false. This will enable using Markdown links
+
+# Newsletter sign-up via Jiscmail. Set jiscmail_list to the name of the list
+# (the part before @JISCMAIL.AC.UK) once it has been created at
+# https://www.jiscmail.ac.uk/ - the form and links use it automatically.
+newsletter:
+  jiscmail_list: "AICENTRECSG"
