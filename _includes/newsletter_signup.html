@@ -1,0 +1,21 @@
+{% assign nl = site.newsletter.jiscmail_list %}
+{% assign uid = include.id | default: 'main' %}
+<form class="newsletter-form" onsubmit="return aicSubscribe(this)">
+  <div class="input-group">
+    <input type="text" class="form-control" name="fullname" placeholder="Your name" aria-label="Your name" required>
+    <span class="input-group-btn"><button class="btn btn-primary" type="submit">Subscribe</button></span>
+  </div>
+  <small class="text-muted">
+    This opens an email to the Jiscmail list server, sent from your own address &ndash; just press send.
+    Or <a href="https://www.jiscmail.ac.uk/cgi-bin/wa-jisc.exe?SUBED1={{ nl }}&amp;A=1">use the Jiscmail sign-up page</a>.
+    You can unsubscribe at any time.
+  </small>
+</form>
+<script>
+function aicSubscribe(f) {
+  var n = f.elements['fullname'].value.trim();
+  window.location.href = 'mailto:LISTSERV@JISCMAIL.AC.UK?subject=' + encodeURIComponent('Subscribe') +
+    '&body=' + encodeURIComponent('SUBSCRIBE {{ nl }} ' + n);
+  return false;
+}
+</script>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="Words in a sentence linked by arcs">
+  <rect width="400" height="240" fill="#F2F2F2"/>
+  <g fill="none" stroke="#1E1E1E" stroke-width="3">
+    <path d="M62 138C62 90 130 90 130 138"/>
+    <path d="M200 138C200 90 270 90 270 138"/>
+    <path d="M270 138C270 100 340 100 340 138"/>
+  </g>
+  <path d="M130 138C130 40 270 40 270 138" fill="none" stroke="#D61726" stroke-width="4"/>
+  <g fill="#1E1E1E">
+    <rect x="36" y="146" width="52" height="24" rx="5"/>
+    <rect x="102" y="146" width="56" height="24" rx="5" fill="#D61726"/>
+    <rect x="174" y="146" width="52" height="24" rx="5"/>
+    <rect x="242" y="146" width="56" height="24" rx="5" fill="#D61726"/>
+    <rect x="314" y="146" width="52" height="24" rx="5"/>
+  </g>
+  <path d="M60 196h280M100 214h200" stroke="#BDBDBD" stroke-width="7" stroke-linecap="round"/>
+</svg>

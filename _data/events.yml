@@ -9,6 +9,7 @@
 #   link:        (optional) Registration or info URL
 #   flyer:       (optional) Site-relative path to a flyer PDF, e.g. /assets/data/pdf/seminar-flyer.pdf
 #   description: (optional) Short plain-text description
+#   send_messages: (optional) set to false to leave this entry out of the mailing-list e-mail and social posts (default true; edits to an existing entry are e-mailed too)
 
 - date: "2026-05-20"
   title: AI in Healthcare Workshop
