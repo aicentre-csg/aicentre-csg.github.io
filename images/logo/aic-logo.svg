@@ -1,9 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="650" height="132" viewBox="0 0 650 132" role="img" aria-labelledby="title">
-  <title id="title">AIC — AI Centre@CSG — Artificial Intelligence Research Centre</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="150" viewBox="0 24 430 150" role="img" aria-labelledby="title">
+  <title id="title">AI-Centre — Artificial Intelligence Research Centre, City St George's, University of London</title>
   <g fill="none" stroke="#274661" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A -->
     <path d="M22 93 48 37 74 93 M34 68h28"/>
+    <!-- I -->
     <path d="M99 37v56"/>
-    <path d="M169 44a28 28 0 1 0 0 42"/>
+    <!-- - -->
+    <path d="M118 66h16"/>
+    <!-- C -->
+    <path d="M194.5 44a28 28 0 1 0 0 42"/>
+    <!-- e -->
+    <path d="M208 73h34a17 20 0 1 0-4.5 14"/>
+    <!-- n -->
+    <path d="M258 53v40M258 73a15 20 0 0 1 30 0v20"/>
+    <!-- t -->
+    <path d="M304 40v42a10 11 0 0 0 10 11M297 56h22"/>
+    <!-- r -->
+    <path d="M332 53v40M332 72q0-16 19-16"/>
+    <!-- e -->
+    <path d="M364 73h34a17 20 0 1 0-4.5 14"/>
   </g>
   <g>
     <circle cx="48" cy="37" r="7" fill="#F5BE37"/>
@@ -11,11 +26,15 @@
     <circle cx="74" cy="93" r="6" fill="#E85C57"/>
     <circle cx="99" cy="37" r="7" fill="#26A878"/>
     <circle cx="99" cy="93" r="6" fill="#26A878"/>
-    <circle cx="169" cy="44" r="7" fill="#438BE0"/>
-    <circle cx="169" cy="86" r="6" fill="#438BE0"/>
+    <circle cx="194.5" cy="44" r="7" fill="#438BE0"/>
+    <circle cx="194.5" cy="86" r="6" fill="#438BE0"/>
+    <circle cx="258" cy="53" r="6" fill="#F5BE37"/>
+    <circle cx="304" cy="40" r="6" fill="#E85C57"/>
+    <circle cx="332" cy="53" r="6" fill="#26A878"/>
+    <circle cx="398" cy="73" r="6" fill="#438BE0"/>
   </g>
   <g fill="#20374D" font-family="Arial, sans-serif">
-    <text x="206" y="65" font-size="44" font-weight="700">AI-Centre<tspan fill="#2368AB">@CSG</tspan></text>
-    <text x="208" y="94" font-size="19">Artificial Intelligence Research Centre</text>
+    <text x="22" y="132" font-size="22" font-weight="700">Artificial Intelligence Research Centre</text>
+    <text x="22" y="158" font-size="19" fill="#4a6178">City St George's, University of London</text>
   </g>
 </svg>
