@@ -1,7 +1,7 @@
 ---
-title: "AI Centre@CSG - Home"
+title: "AI Research Centre at City St George's, University of London"
+description: "Artificial Intelligence Research Centre in the School of Science & Technology at City St George's, University of London: interpretable, efficient and responsible AI research."
 layout: homelay
-excerpt: "AI Centre at City St George's, University of London"
 sitemap: false
 permalink: /
 ---

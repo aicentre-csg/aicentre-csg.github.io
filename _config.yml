@@ -2,10 +2,20 @@
 # Site settings
 title: AI Centre at City St George's, University of London
 email: your-email@domain.com
-description: > # this means to ignore newlines until "baseurl:"
-  Website of the AI Centre@CSG.
+description: >
+  The Artificial Intelligence Research Centre at City St George's, University of London: interpretable, efficient and responsible AI research, teaching and innovation.
+lang: en_GB
+logo: /images/logo/aic-logo.svg
+social:
+  name: AI Centre@CSG
+  links:
+    - https://www.citystgeorges.ac.uk/
 baseurl: ""
 url: "https://aicentre-csg.github.io"
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
 include:
   - .htaccess
   - _pages
@@ -40,3 +50,13 @@ kramdown:
 # https://www.jiscmail.ac.uk/ - the form and links use it automatically.
 newsletter:
   jiscmail_list: "AICENTRECSG"
+
+defaults:
+  - scope:
+      path: "assets/data"
+    values:
+      sitemap: false
+  - scope:
+      path: "WORKLOG.md"
+    values:
+      sitemap: false

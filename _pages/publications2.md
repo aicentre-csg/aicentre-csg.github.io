@@ -1,8 +1,7 @@
 ---
 title: "AI Centre@CSG - Publications"
-layout: gridlay
-excerpt: "AI Centre@CSG -- Publications."
 sitemap: false
+layout: gridlay
 permalink: /publications2/
 ---
 

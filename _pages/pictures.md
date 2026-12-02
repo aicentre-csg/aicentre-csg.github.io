@@ -1,7 +1,7 @@
 ---
-title: "AI Centre@CSG - Pictures"
+title: "Pictures"
+description: "Photos from AI Centre events and activities at City St George's, University of London."
 layout: piclay
-excerpt: "AI Centre@CSG -- Pictures"
 permalink: /pictures/
 ---
 

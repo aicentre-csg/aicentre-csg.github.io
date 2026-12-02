@@ -1,8 +1,7 @@
 ---
-title: "AI Centre@CSG - Publications"
+title: "Publications"
+description: "Publications by members of the AI Centre at City St George's, University of London."
 layout: gridlay
-excerpt: "AI Centre@CSG -- Publications."
-sitemap: false
 permalink: /publications/
 ---
 

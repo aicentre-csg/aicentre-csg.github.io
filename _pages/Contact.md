@@ -1,5 +1,6 @@
 ---
 title: "Contact Us"
+description: "How to contact the AI Centre at City St George's, University of London."
 layout: default
 permalink: /contact/
 ---
