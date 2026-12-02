@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="A state-transition diagram with a verified end state">
+  <rect width="400" height="240" fill="#F2F2F2"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1E1E1E"/></marker></defs>
+  <g fill="none" stroke="#1E1E1E" stroke-width="3" marker-end="url(#a)">
+    <path d="M28 120h44"/>
+    <path d="M112 120h70"/>
+    <path d="M218 104 262 62" />
+    <path d="M218 136 262 178"/>
+    <path d="M302 62l24 22" />
+    <path d="M302 178l24-22"/>
+  </g>
+  <g fill="#fff" stroke="#1E1E1E" stroke-width="4">
+    <circle cx="92" cy="120" r="20"/>
+    <circle cx="200" cy="120" r="20"/>
+    <circle cx="282" cy="52" r="20"/>
+    <circle cx="282" cy="188" r="20"/>
+  </g>
+  <circle cx="348" cy="120" r="34" fill="#D61726"/>
+  <path d="m330 120 12 13 22-27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
