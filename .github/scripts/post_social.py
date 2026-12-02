@@ -1,49 +1,28 @@
 #!/usr/bin/env python3
 """
 Social media posting script.
-Detects new entries added to _data/ YAML files via git diff, formats a message
-per new item, and posts to Mastodon, Bluesky, X (Twitter), and LinkedIn.
+Detects entries newly added (skipping any with `send_messages: false`) to _data/ YAML files (see new_entries.py, shared with
+the e-mail notifier), formats a message per new item, and posts to Mastodon,
+Bluesky, X (Twitter), and LinkedIn.
 
 Set the environment variable SOCIAL_DRY_RUN=true to log messages without posting.
 
-Triggered by .github/workflows/social-media.yml on push to gh-pages.
+Triggered by .github/workflows/social-media.yml on push to main.
 """
 
 import os
 import re
-import subprocess
-import textwrap
-import yaml
+import sys
 import requests
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from new_entries import find_new_entries  # noqa: E402
 
 DRY_RUN = os.environ.get("DRY_RUN", "").lower() == "true"
 SITE_URL = "https://aicentre-csg.github.io"  # update to your actual GitHub Pages URL
 HASHTAGS = "#AI #MachineLearning #Research #AICentre"
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
-
-def git_diff_added_blocks(path):
-    """Return lines added in HEAD vs HEAD~1 for the given file path."""
-    result = subprocess.run(
-        ["git", "diff", "HEAD~1", "HEAD", "--", path],
-        capture_output=True, text=True
-    )
-    added = [l[1:] for l in result.stdout.splitlines() if l.startswith("+") and not l.startswith("+++")]
-    return "\n".join(added)
-
-
-def extract_new_entries(diff_text, all_entries, key_field):
-    """
-    Parse YAML diff lines to find new entries.
-    Falls back to returning entries whose key_field value appears in the diff.
-    """
-    new = []
-    for entry in (all_entries or []):
-        val = str(entry.get(key_field, ""))
-        if val and val in diff_text:
-            new.append(entry)
-    return new
-
 
 def truncate(text, max_len):
     return text if len(text) <= max_len else text[:max_len - 1] + "…"
@@ -240,50 +219,37 @@ def post_all(text):
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 
-FILE_CONFIG = [
-    ("_data/events.yml",  "events.yml",  "title",    format_event),
-    ("_data/talks.yml",   "talks.yml",   "title",    format_talk),
-    ("_data/news.yml",    "news.yml",    "headline", format_news),
-    ("_data/grants.yml",  "grants.yml",  "title",    format_grant),
-    ("_data/publist.yml", "publist.yml", "title",    format_paper),
+# kind (as used by new_entries.py) -> (file label, field used in summaries, formatter)
+KIND_CONFIG = [
+    ("event", "events",  "title",    format_event),
+    ("talk",  "talks",   "title",    format_talk),
+    ("news",  "news",    "headline", format_news),
+    ("grant", "grants",  "title",    format_grant),
+    ("paper", "publist", "title",    format_paper),
 ]
-
-
-def load_yaml(filename):
-    if not os.path.exists(filename):
-        return []
-    with open(filename, encoding="utf-8") as f:
-        return yaml.safe_load(f) or []
 
 
 if __name__ == "__main__":
     print(f"DRY_RUN={DRY_RUN}")
+    found = find_new_entries()
     posted = 0
-    for git_path, data_file, key_field, formatter in FILE_CONFIG:
-        diff = git_diff_added_blocks(git_path)
-        if not diff.strip():
-            continue
-        all_entries = load_yaml(os.path.join("_data", data_file))
-        new_entries = extract_new_entries(diff, all_entries, key_field)
+    for kind, label, key_field, formatter in KIND_CONFIG:
+        new_entries = found.get(kind, [])
         if not new_entries:
-            print(f"[{data_file}] No new entries detected.")
             continue
-        # Batch multiple new entries from the same file into one message
+        # Batch multiple new entries of one kind into one message
         # to stay within X free-tier limits
         if len(new_entries) == 1:
-            msg = formatter(new_entries[0])
-            print(f"[{data_file}] Posting 1 new entry.")
-            post_all(msg)
-            posted += 1
+            print(f"[{label}] Posting 1 new entry.")
+            post_all(formatter(new_entries[0]))
         else:
-            # Post a summary when multiple entries were added at once
-            titles = [e.get(key_field, "") for e in new_entries]
-            summary = f"📣 {len(new_entries)} new items added to {data_file.replace('.yml','')}:\n"
+            titles = [re.sub(r"[*_]|<[^>]+>", "", str(e.get(key_field, ""))) for e in new_entries]
+            summary = f"📣 {len(new_entries)} new items added to {label}:\n"
             summary += "\n".join(f"• {t}" for t in titles[:5])
             summary += f"\n{SITE_URL}\n{HASHTAGS}"
-            print(f"[{data_file}] Posting summary of {len(new_entries)} new entries.")
+            print(f"[{label}] Posting summary of {len(new_entries)} new entries.")
             post_all(truncate(summary, 280))
-            posted += 1
+        posted += 1
 
     if posted == 0:
         print("No new data entries detected — nothing to post.")

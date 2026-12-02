@@ -1,0 +1,58 @@
+name: E-mail Mailing List
+
+# Sends one e-mail to the JiscMail list when new talks, events, news, grants or
+# publications are merged to main. Stays in DRY RUN (log only) until the
+# repository variable EMAIL_DRY_RUN is set to exactly "false".
+#
+# Re-running a finished run sends the same e-mail again - avoid re-runs.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "_data/events.yml"
+      - "_data/talks.yml"
+      - "_data/news.yml"
+      - "_data/grants.yml"
+      - "_data/publist.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: email-notify
+  cancel-in-progress: false
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history to compare with the previous state)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml python-dateutil
+
+      - name: E-mail new content to the mailing list
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          # "false" sends for real; anything else (including unset) only logs
+          EMAIL_DRY_RUN: ${{ vars.EMAIL_DRY_RUN }}
+          # If set, mail goes here instead of the list (use for the first live test)
+          EMAIL_TEST_TO: ${{ vars.EMAIL_TEST_TO }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_TO: ${{ vars.EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: python .github/scripts/send_update_email.py
