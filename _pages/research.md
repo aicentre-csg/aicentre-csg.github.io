@@ -1,8 +1,7 @@
 ---
-title: "AI Centre - Areas of Focus"
+title: "Research Areas"
+description: "Research areas and representative work of the AI Centre at City St George's, University of London."
 layout: textlay
-excerpt: "AI Centre@CSG - Research areas and representative works"
-sitemap: false
 permalink: /research/
 ---
 

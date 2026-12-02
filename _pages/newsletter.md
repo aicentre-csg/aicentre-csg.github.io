@@ -1,5 +1,6 @@
 ---
 title: "Newsletter"
+description: "Subscribe to the AI Centre@CSG newsletter for news, talks and events."
 layout: default
 permalink: /newsletter/
 ---

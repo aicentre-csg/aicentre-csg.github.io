@@ -1,8 +1,7 @@
 ---
-title: "AI Centre@CSG – Past Event: AI Centre Launch"
+title: "AI Centre Launch Event 2025"
+description: "Past event: the launch of the AI Centre at City St George's, University of London."
 layout: textlay
-excerpt: "Past Event"
-sitemap: false
 permalink: /event-opening-2025
 ---
 

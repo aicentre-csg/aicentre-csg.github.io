@@ -1,8 +1,7 @@
 ---
-title: "AI Centre@CSG - Vacancies"
+title: "Vacancies"
+description: "PhD, research and academic vacancies at the AI Centre, City St George's, University of London."
 layout: textlay
-excerpt: "Openings"
-sitemap: false
 permalink: /vacancies
 ---
 
