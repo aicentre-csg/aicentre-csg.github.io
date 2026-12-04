@@ -60,3 +60,7 @@ defaults:
       path: "WORKLOG.md"
     values:
       sitemap: false
+
+# Analytics: GoatCounter site code (the part before .goatcounter.com).
+# Create the site at https://www.goatcounter.com/signup with this code.
+goatcounter_code: "aicentre-csg"
